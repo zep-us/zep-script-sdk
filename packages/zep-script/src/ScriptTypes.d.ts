@@ -67,3 +67,9 @@ export type HttpRequestPayload = JsonValue | object;
  * `ScriptApp.showWidget<TMessage>()`의 타입 인자로 직접 지정할 수 있습니다.
  */
 export type WidgetMessage = JsonValue;
+
+/** 오브젝트를 소비하고 플레이어에게 흡수되는 시각 효과의 옵션입니다. */
+export interface ObjectAbsorptionOptions {
+  /** 재생 시간(ms). 생략 시 300, 정수 1~10000. */
+  durationMs?: number;
+}

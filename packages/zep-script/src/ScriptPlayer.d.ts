@@ -1,3 +1,4 @@
+import { ObjectAbsorptionOptions } from "./ScriptTypes";
 import { CameraEffectType } from "./CameraEffectType";
 import { ScriptDynamicResource } from "./ScriptDynamicResource";
 import { ScriptWidget } from "./ScriptWidget";
@@ -89,6 +90,14 @@ export type BuyAlertResult = {
 };
 
 export class ScriptPlayer {
+  /**
+   * 이 플레이어의 정지한 자기 앱 개인 원본만 소비하고 이 화면에만 흡수 복사본을 표시합니다.
+   * 공유 원본으로 폴백하지 않으며, 덮고 있던 공유 원본은 소비 후 다시 표시합니다.
+   * true는 서버 소비 완료입니다. 연출 완료 callback·거리 판정·재화 지급은 포함하지 않습니다.
+   * 없는/타 앱 소유/이동 중 원본은 false, 잘못된 인자·옵션은 Script 오류입니다. 지원 런타임이 필요합니다.
+   */
+  absorbIndividualObject(key: string, options?: ObjectAbsorptionOptions): boolean;
+
   /**
    * 플레이어 ID (Read Only)
    */

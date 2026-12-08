@@ -1,3 +1,4 @@
+import { ObjectAbsorptionOptions } from "./ScriptTypes";
 import { ScriptDynamicResource } from "./ScriptDynamicResource";
 import { ObjectEffectType } from "./ScriptObjectEffectType";
 import { JsonValue } from "./ScriptTypes";
@@ -695,6 +696,14 @@ export type AppKeyObjectDataWithoutNpc = Omit<AppKeyObjectData, "npcProperty"> &
 
 declare global {
   namespace ScriptMap {
+    /**
+     * 정지한 자기 앱의 공유 키 오브젝트를 즉시 소비하고 같은 방의 플레이어에게 흡수되는 복사본을 표시합니다.
+     * true는 서버 소비 완료이며 연출 완료나 재화 지급을 의미하지 않습니다.
+     * 없는/타 앱 소유/이동 중 원본 또는 유효하지 않은 목표는 false이며 원본은 바뀌지 않습니다.
+     * 잘못된 인자·옵션은 소비 전에 Script 오류를 발생시킵니다. 지원 런타임이 필요합니다.
+     */
+    function absorbObjectWithKey(key: string, playerId: string, options?: ObjectAbsorptionOptions): boolean;
+
     /**
      * 맵의 너비 (가로 사이즈) (Read Only)
      */

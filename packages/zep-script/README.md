@@ -96,3 +96,22 @@ Refer to official documentation page:
 
 - [English](https://docs.zep.us/zep-script)
 - [Korean](https://docs-kr.zep.us/zep-script)
+
+### Object absorption (supporting runtime required)
+
+정지한 자기 앱 오브젝트를 소비하고 플레이어에게 날아가는 복사본을 표시합니다. 아래 API는 지원 서버/클라이언트가 필요하며 타입 패키지 설치만으로 런타임 기능이 활성화되지는 않습니다. 거리 판정과 보상은 앱에서 처리합니다. durationMs는 기본 300ms, 정수 1~10000ms입니다.
+
+```ts
+import "zep-script";
+import type { ScriptPlayer } from "zep-script";
+
+function collect(player: ScriptPlayer) {
+  const consumed = ScriptMap.absorbObjectWithKey("reward-17", player.id, { durationMs: 300 });
+  if (consumed) {
+    // 서버 소비는 완료됐습니다. 앱의 보상 로직을 실행할 수 있습니다.
+  }
+  player.absorbIndividualObject("personal-reward-17");
+}
+```
+
+공유 API의 true는 서버 소비 완료를 뜻하며 시각적 도착 완료를 기다리지 않습니다. 개인 API는 개인 원본만 소비하고 공유 원본으로 폴백하지 않습니다. 원본이 없거나 이미 소비됐으면 false이고, 같은 key로 새 원본을 만들면 다시 소비할 수 있습니다. 잘못된 옵션은 소비 전에 오류를 발생시킵니다. 효과를 모르는 클라이언트에는 원본 삭제만 표시됩니다.
